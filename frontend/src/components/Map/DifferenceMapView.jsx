@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { MapContainer, TileLayer, GeoJSON, useMapEvents } from 'react-leaflet';
 import { getDiffColorWithOpacity } from '../../utils/diffColors';
+import { escapeHtml } from '../../utils/escapeHtml';
 
 /**
  * Component to handle map click events
@@ -109,7 +110,7 @@ const DifferenceMapView = ({
     const popupContent = `
       <div style="font-size: 12px; min-width: 180px;">
         <div style="font-weight: 600; margin-bottom: 8px; color: #2c3e50;">
-          Grid: ${grid_id}
+          Grid: ${escapeHtml(grid_id)}
         </div>
         <div style="
           font-size: 18px;
@@ -141,8 +142,8 @@ const DifferenceMapView = ({
           font-size: 10px;
           color: #95a5a6;
         ">
-          <div>${profile1Name || 'Profile 1'}</div>
-          <div>${profile2Name || 'Profile 2'}</div>
+          <div>${escapeHtml(profile1Name || 'Profile 1')}</div>
+          <div>${escapeHtml(profile2Name || 'Profile 2')}</div>
         </div>
       </div>
     `;
@@ -201,7 +202,7 @@ const DifferenceMapView = ({
         onEachFeature={onEachFeature}
       />
 
-      {onMapClick && <MapClickHandler onMapClick={onMapClick} />}
+      {onMapClick && <MapClickHandler onClick={onMapClick} />}
     </MapContainer>
   );
 };

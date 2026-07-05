@@ -3,6 +3,7 @@ Custom WI calculation service
 Allows dynamic WI calculation with user-defined weights
 """
 
+import re
 from typing import Dict, Any, List
 from pathlib import Path
 import geopandas as gpd
@@ -10,6 +11,11 @@ import json
 from loguru import logger
 
 from ...config import get_config
+
+# Area names are interpolated directly into filesystem glob patterns, so
+# they must be restricted to a safe charset to prevent path traversal
+# (e.g. area="../../../etc").
+_SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 
 
 class CustomWIService:
@@ -67,6 +73,11 @@ class CustomWIService:
         Returns:
             GeoJSON with WI scores
         """
+        if not area or not _SAFE_NAME_RE.match(area):
+            raise ValueError(
+                f"Invalid area: {area!r}. Only letters, digits, '_' and '-' are allowed."
+            )
+
         logger.info(f"Calculating custom WI for area '{area}' with profile '{profile_name}'")
 
         # Load grid data

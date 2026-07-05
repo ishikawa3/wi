@@ -4,8 +4,8 @@ services:
   # Backend API service
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: wi-backend
     ports:
       - "8000:8000"
@@ -13,7 +13,7 @@ services:
       # Mount data directory as read-only
       - ./data:/app/data:ro
       # Mount config directory
-      - ./backend/config:/app/config:ro
+      - ./config:/app/config:ro
     environment:
       - DATA_DIR=/app/data/processed
       - CONFIG_DIR=/app/config

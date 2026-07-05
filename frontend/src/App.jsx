@@ -126,7 +126,7 @@ function App() {
     setWIData2,
     toggleComparisonMode,
     setComparisonDisplayMode,
-    toggleEditorMode,
+    setEditorMode,
     toggleDarkMode,
     setDarkMode,
     setWIScoreFilter,
@@ -290,7 +290,7 @@ function App() {
     mutationFn: calculateCustomWI,
     onSuccess: (data) => {
       setWIData(data);
-      toggleEditorMode();
+      setEditorMode(false);
     },
     onError: () => {
       alert('カスタムWI計算に失敗しました');
@@ -302,7 +302,7 @@ function App() {
     try {
       const defaults = await fetchProfileDefaults(selectedProfile);
       setProfileDefaults(defaults);
-      toggleEditorMode();
+      setEditorMode(true);
     } catch {
       alert('プロファイル設定の読み込みに失敗しました');
     }
@@ -315,7 +315,7 @@ function App() {
 
   const handleCancelEditor = () => {
     setProfileDefaults(null);
-    toggleEditorMode();
+    setEditorMode(false);
   };
 
   const handleAddressSelect = ({ lat, lon }) => {

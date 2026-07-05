@@ -6,6 +6,7 @@ import { getWIColorWithOpacity, getWIColor } from '../../utils/colors';
 import AmenitiesLayer from './AmenitiesLayer';
 import FavoritesLayer from './FavoritesLayer';
 import DrawControl from './DrawControl';
+import { escapeHtml } from '../../utils/escapeHtml';
 
 /**
  * Component to handle map click events
@@ -124,7 +125,7 @@ const MapView = ({
     let popupContent = `
       <div style="padding: 10px; min-width: 200px;">
         <h3 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 18px;">WI Score: ${wiScore}</h3>
-        <p style="margin: 5px 0; font-size: 12px; color: #666;"><strong>Grid ID:</strong> ${props.grid_id}</p>`;
+        <p style="margin: 5px 0; font-size: 12px; color: #666;"><strong>Grid ID:</strong> ${escapeHtml(props.grid_id)}</p>`;
 
     if (amenityScores.length > 0) {
       popupContent += `
@@ -137,7 +138,7 @@ const MapView = ({
         popupContent += `
           <div style="margin: 5px 0;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
-              <span>${name}</span>
+              <span>${escapeHtml(name)}</span>
               <span style="font-weight: 600;">${percentage}%</span>
             </div>
             <div style="background: #e0e0e0; height: 8px; border-radius: 4px; overflow: hidden;">

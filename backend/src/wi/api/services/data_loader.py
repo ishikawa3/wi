@@ -9,6 +9,23 @@ import geopandas as gpd
 import pandas as pd
 from loguru import logger
 
+# Area/profile names are interpolated directly into filesystem paths, so
+# they must be restricted to a safe charset to prevent path traversal
+# (e.g. area="../../../etc").
+_SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+
+
+def _validate_name(name: str, field: str) -> None:
+    """Ensure a name used to build a file path is safe.
+
+    Raises:
+        ValueError: If name is empty or contains disallowed characters.
+    """
+    if not name or not _SAFE_NAME_RE.match(name):
+        raise ValueError(
+            f"Invalid {field}: {name!r}. Only letters, digits, '_' and '-' are allowed."
+        )
+
 
 class DataLoader:
     """Load and cache precomputed WI data from files.
@@ -53,6 +70,9 @@ class DataLoader:
         Raises:
             FileNotFoundError: If data file not found
         """
+        _validate_name(area, "area")
+        _validate_name(profile, "profile")
+
         if format == "parquet":
             file_path = self.data_dir / f"wi_{area}_{profile}.parquet"
         else:  # geojson
@@ -94,6 +114,9 @@ class DataLoader:
         Raises:
             FileNotFoundError: If grid file not found
         """
+        _validate_name(area, "area")
+        _validate_name(profile, "profile")
+
         file_path = self.data_dir / f"grid_{area}_{profile}.geojson"
 
         if not file_path.exists():
@@ -124,6 +147,9 @@ class DataLoader:
         Raises:
             FileNotFoundError: If distances file not found
         """
+        _validate_name(area, "area")
+        _validate_name(profile, "profile")
+
         file_path = self.data_dir / f"distances_{area}_{profile}.parquet"
 
         if not file_path.exists():

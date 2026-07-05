@@ -4,7 +4,7 @@ import numpy as np
 from typing import Dict, Any
 
 
-class Dec ayFunction:
+class DecayFunction:
     """
     距離減衰関数.
 
@@ -38,6 +38,12 @@ class Dec ayFunction:
         Returns:
             スコア（0.0～1.0）
         """
+        if max_distance <= ideal_distance:
+            raise ValueError(
+                f"max_distance ({max_distance}) must be greater than "
+                f"ideal_distance ({ideal_distance})"
+            )
+
         if distance <= ideal_distance:
             return 1.0
         elif distance > max_distance:
@@ -66,6 +72,12 @@ class Dec ayFunction:
         Returns:
             スコアの配列
         """
+        if max_distance <= ideal_distance:
+            raise ValueError(
+                f"max_distance ({max_distance}) must be greater than "
+                f"ideal_distance ({ideal_distance})"
+            )
+
         scores = np.ones_like(distances, dtype=float)
 
         # 減衰範囲
@@ -103,6 +115,12 @@ class Dec ayFunction:
         Returns:
             スコア（0.0～1.0）
         """
+        if max_distance <= ideal_distance:
+            raise ValueError(
+                f"max_distance ({max_distance}) must be greater than "
+                f"ideal_distance ({ideal_distance})"
+            )
+
         if distance <= ideal_distance:
             return 1.0
         elif distance > max_distance:
@@ -129,6 +147,12 @@ class Dec ayFunction:
         Returns:
             スコア（0.0～1.0）
         """
+        if max_distance <= ideal_distance:
+            raise ValueError(
+                f"max_distance ({max_distance}) must be greater than "
+                f"ideal_distance ({ideal_distance})"
+            )
+
         if distance <= ideal_distance:
             return 1.0
         elif distance > max_distance:

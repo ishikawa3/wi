@@ -29,14 +29,18 @@ const ExportButtons = ({ wiData, selectedArea, selectedProfile }) => {
       });
 
       // Convert to blob and download
-      canvas.toBlob((blob) => {
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.download = `wi_map_${selectedArea}_${selectedProfile}_${Date.now()}.png`;
-        link.href = url;
-        link.click();
-        URL.revokeObjectURL(url);
-      });
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve));
+
+      if (!blob) {
+        throw new Error('Canvas export produced no image data (tainted canvas)');
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = `wi_map_${selectedArea}_${selectedProfile}_${Date.now()}.png`;
+      link.href = url;
+      link.click();
+      URL.revokeObjectURL(url);
 
       console.log('PNG export completed');
     } catch (error) {

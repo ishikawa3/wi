@@ -2,12 +2,18 @@
 Amenities service for loading and filtering amenity data
 """
 
+import re
 from typing import List, Optional, Dict, Any
 from pathlib import Path
 from functools import lru_cache
 import geopandas as gpd
 from shapely.geometry import box
 from loguru import logger
+
+# Area names are interpolated directly into filesystem paths, so they must
+# be restricted to a safe charset to prevent path traversal
+# (e.g. area="../../../etc").
+_SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 
 
 class AmenitiesService:
@@ -24,6 +30,11 @@ class AmenitiesService:
 
         Looks for amenities_{area}.parquet or amenities_{area}.geojson
         """
+        if not area or not _SAFE_NAME_RE.match(area):
+            raise ValueError(
+                f"Invalid area: {area!r}. Only letters, digits, '_' and '-' are allowed."
+            )
+
         # Try Parquet first
         parquet_path = self.raw_data_dir / f"amenities_{area}.parquet"
         if parquet_path.exists():

@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, GeoJSON, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { getWIColorWithOpacity } from '../../utils/colors';
+import { escapeHtml } from '../../utils/escapeHtml';
 
 /**
  * Map click handler
@@ -64,7 +65,7 @@ const ComparisonMapView = ({ wiData1, wiData2, profile1Name, profile2Name, onMap
     const popupContent = `
       <div style="padding: 10px; min-width: 150px;">
         <h3 style="margin: 0 0 8px 0; color: #2c3e50; font-size: 16px;">WI Score: ${wiScore}</h3>
-        <p style="margin: 5px 0; font-size: 11px; color: #666;"><strong>Grid ID:</strong> ${props.grid_id}</p>
+        <p style="margin: 5px 0; font-size: 11px; color: #666;"><strong>Grid ID:</strong> ${escapeHtml(props.grid_id)}</p>
       </div>
     `;
     layer.bindPopup(popupContent);
