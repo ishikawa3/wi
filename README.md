@@ -39,6 +39,15 @@ wi/
 └── docs/                  # ドキュメント
 ```
 
+## ドキュメント
+
+- [docs/architecture.md](docs/architecture.md) — 実装済みコードに基づくアーキテクチャ解説（開発者向け）
+- [docs/setup.md](docs/setup.md) — セットアップ手順
+- [docs/usage.md](docs/usage.md) — 利用方法
+- [docs/custom_profiles.md](docs/custom_profiles.md) — カスタムプロファイルの作り方
+- [docs/comparison_guide.md](docs/comparison_guide.md) — 比較モードの使い方
+- [docs/visualization_qgis.md](docs/visualization_qgis.md) — QGISでの可視化
+
 ## 実装フェーズ
 
 ### Phase 0: ヘドニック分析（Week 1-3）
