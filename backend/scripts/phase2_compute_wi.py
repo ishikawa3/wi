@@ -116,6 +116,10 @@ def main(area: str, profile: str, data_dir: str, output_dir: str, max_distance: 
     network = builder.load(network_file)
     logger.info(f"Loaded network: {len(network.nodes())} nodes")
 
+    # 分断された（孤立した）成分を除去。放置すると、そうした成分にある
+    # グリッドセルはアメニティに到達できず、WIスコアが無警告で0扱いになる
+    network = builder.prune_to_largest_component(network)
+
     # === Step 2: Generate grid ===
     logger.info("\n" + "=" * 60)
     logger.info("Step 2: Generating 50m grid...")

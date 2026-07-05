@@ -77,27 +77,38 @@ export const generateWIPDFReport = async ({
   yPosition += 8;
 
   if (wiData?.metadata?.statistics) {
-    const stats = wiData.metadata.statistics;
-    const statsData = [
-      ['Metric', 'Value'],
-      ['Mean', stats.mean.toFixed(2)],
-      ['Minimum', stats.min.toFixed(2)],
-      ['Maximum', stats.max.toFixed(2)],
-      ['Standard Deviation', stats.std.toFixed(2)],
-      ['Grid Count', stats.count.toString()],
-    ];
+    try {
+      const stats = wiData.metadata.statistics;
+      const formatStat = (value) =>
+        typeof value === 'number' && Number.isFinite(value) ? value.toFixed(2) : 'N/A';
 
-    doc.autoTable({
-      startY: yPosition,
-      head: [statsData[0]],
-      body: statsData.slice(1),
-      theme: 'grid',
-      headStyles: { fillColor: [52, 152, 219], fontStyle: 'bold' },
-      margin: { left: margin, right: margin },
-      styles: { fontSize: 10 },
-    });
+      const statsData = [
+        ['Metric', 'Value'],
+        ['Mean', formatStat(stats.mean)],
+        ['Minimum', formatStat(stats.min)],
+        ['Maximum', formatStat(stats.max)],
+        ['Standard Deviation', formatStat(stats.std)],
+        ['Grid Count', stats.count !== undefined && stats.count !== null ? stats.count.toString() : 'N/A'],
+      ];
 
-    yPosition = doc.lastAutoTable.finalY + 10;
+      doc.autoTable({
+        startY: yPosition,
+        head: [statsData[0]],
+        body: statsData.slice(1),
+        theme: 'grid',
+        headStyles: { fillColor: [52, 152, 219], fontStyle: 'bold' },
+        margin: { left: margin, right: margin },
+        styles: { fontSize: 10 },
+      });
+
+      yPosition = doc.lastAutoTable.finalY + 10;
+    } catch (error) {
+      console.error('Error adding statistics table to PDF:', error);
+      doc.setFontSize(10);
+      doc.setFont(undefined, 'italic');
+      doc.text('(Statistics could not be rendered)', margin, yPosition);
+      yPosition += 10;
+    }
   }
 
   // ===== HISTOGRAM CHART =====

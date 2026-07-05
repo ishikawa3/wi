@@ -55,19 +55,36 @@ class WalkingNetworkBuilder:
 
         logger.info("  Added walking times")
 
-        # 連結成分チェック
-        if not nx.is_strongly_connected(G):
-            # 最大強連結成分のみを使用
-            largest_cc = max(nx.strongly_connected_components(G), key=len)
-            G = G.subgraph(largest_cc).copy()
-            logger.warning(
-                f"  Network is not strongly connected. "
-                f"Using largest component: {len(G.nodes())} nodes"
-            )
+        G = self.prune_to_largest_component(G)
 
         logger.info(f"  Final: {len(G.nodes())} nodes, {len(G.edges())} edges")
 
         return G
+
+    def prune_to_largest_component(self, G: nx.MultiDiGraph) -> nx.MultiDiGraph:
+        """
+        孤立したネットワーク成分を除去し、最大強連結成分のみを残す.
+
+        ネットワークが分断されていると、孤立した成分にあるグリッドセルは
+        アメニティに到達できず、WIスコアが不当に低く（無警告で）計算されて
+        しまうため、経路計算の前に必ず適用する必要があります。
+
+        Args:
+            G: 歩行ネットワークグラフ
+
+        Returns:
+            最大強連結成分のみのグラフ（既に連結ならそのまま）
+        """
+        if nx.is_strongly_connected(G):
+            return G
+
+        largest_cc = max(nx.strongly_connected_components(G), key=len)
+        pruned = G.subgraph(largest_cc).copy()
+        logger.warning(
+            f"  Network is not strongly connected. "
+            f"Using largest component: {len(pruned.nodes())}/{len(G.nodes())} nodes"
+        )
+        return pruned
 
     def load(self, filepath: Path) -> nx.MultiDiGraph:
         """

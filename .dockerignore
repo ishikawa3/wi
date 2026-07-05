@@ -1,3 +1,7 @@
+# Git
+.git/
+.gitignore
+
 # Python
 __pycache__/
 *.py[cod]
@@ -11,6 +15,10 @@ ENV/
 dist/
 build/
 
+# Node / frontend (built separately, not needed for backend image)
+frontend/node_modules/
+frontend/dist/
+
 # IDEs
 .vscode/
 .idea/
@@ -22,7 +30,7 @@ build/
 .DS_Store
 Thumbs.db
 
-# Data (use volumes instead)
+# Data (mounted as a volume instead)
 data/
 output/
 
@@ -33,9 +41,5 @@ tests/
 htmlcov/
 
 # Documentation
-docs/_build/
+docs/
 *.md
-
-# Git
-.git/
-.gitignore

@@ -72,7 +72,7 @@ class WalkabilityCalculator:
         decay_type = params.get('decay_type', 'exponential')
 
         # 減衰関数を適用
-        decay_fn = Dec ayFunction.get_function(decay_type)
+        decay_fn = DecayFunction.get_function(decay_type)
 
         score = decay_fn(
             distance,

@@ -1,5 +1,6 @@
 """Configuration management for Walkability Index."""
 
+import os
 import yaml
 from pathlib import Path
 from typing import Dict, Any
@@ -14,11 +15,16 @@ class Config:
         Initialize configuration.
 
         Args:
-            config_dir: Path to config directory. Defaults to project root/config
+            config_dir: Path to config directory. Defaults to the CONFIG_DIR
+                env var, falling back to project root/config
         """
         if config_dir is None:
-            # Default: project root/config
-            self.config_dir = Path(__file__).parent.parent.parent.parent / "config"
+            env_config_dir = os.environ.get("CONFIG_DIR")
+            if env_config_dir:
+                self.config_dir = Path(env_config_dir)
+            else:
+                # Default: project root/config
+                self.config_dir = Path(__file__).parent.parent.parent.parent / "config"
         else:
             self.config_dir = Path(config_dir)
 

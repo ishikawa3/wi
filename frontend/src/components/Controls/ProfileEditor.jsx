@@ -19,16 +19,18 @@ const ProfileEditor = ({ baseProfile, onApply, onCancel }) => {
 
   // Handle weight change
   const handleWeightChange = (index, newWeight) => {
-    const newWeights = [...weights];
-    newWeights[index].weight = parseFloat(newWeight);
+    const newWeights = weights.map((w, i) =>
+      i === index ? { ...w, weight: parseFloat(newWeight) } : w
+    );
     setWeights(newWeights);
     setIsModified(true);
   };
 
   // Handle ideal distance change
   const handleDistanceChange = (index, newDistance) => {
-    const newWeights = [...weights];
-    newWeights[index].ideal_distance = parseFloat(newDistance);
+    const newWeights = weights.map((w, i) =>
+      i === index ? { ...w, ideal_distance: parseFloat(newDistance) } : w
+    );
     setWeights(newWeights);
     setIsModified(true);
   };

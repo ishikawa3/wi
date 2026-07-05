@@ -22,16 +22,18 @@ class GeocodingService:
     # Rate limiting: Track last request time
     _last_request_time: Optional[float] = None
     _min_request_interval = 1.0  # seconds
+    _lock = asyncio.Lock()
 
     @classmethod
     async def _rate_limit(cls):
         """Enforce rate limiting of 1 request per second"""
-        if cls._last_request_time is not None:
-            elapsed = asyncio.get_event_loop().time() - cls._last_request_time
-            if elapsed < cls._min_request_interval:
-                await asyncio.sleep(cls._min_request_interval - elapsed)
+        async with cls._lock:
+            if cls._last_request_time is not None:
+                elapsed = asyncio.get_event_loop().time() - cls._last_request_time
+                if elapsed < cls._min_request_interval:
+                    await asyncio.sleep(cls._min_request_interval - elapsed)
 
-        cls._last_request_time = asyncio.get_event_loop().time()
+            cls._last_request_time = asyncio.get_event_loop().time()
 
     @classmethod
     async def search_address(

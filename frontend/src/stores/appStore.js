@@ -38,6 +38,7 @@ const useAppStore = create((set) => ({
   toggleComparisonMode: () => set((state) => ({ comparisonMode: !state.comparisonMode })),
   setComparisonDisplayMode: (mode) => set({ comparisonDisplayMode: mode }),
   toggleEditorMode: () => set((state) => ({ editorMode: !state.editorMode })),
+  setEditorMode: (editorMode) => set({ editorMode }),
   setSelectedPoint: (point) => set({ selectedPoint: point }),
   setLoading: (isLoading) => set({ isLoading }),
   toggleDarkMode: () => set((state) => ({ darkMode: !state.darkMode })),
